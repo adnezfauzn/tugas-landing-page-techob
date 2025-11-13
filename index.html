@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR COFFEE - Eksplorasi Rasa dalam Kegelapan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --dark-bg: #1a1a1a;   /* Background super gelap */
+            --text-light: #f5f5f5; /* Teks putih / sangat terang */
+            --accent-gold: #ffc107; /* Aksen kuning keemasan */
+            --gray-text: #cccccc;  /* Teks abu-abu terang */
+        }
+        
+        /* General Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Container & Section Styling */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        h1 { font-size: 4em; color: var(--accent-gold); margin-bottom: 10px; }
+        h2 { font-size: 2.8em; }
+        h3 { font-size: 2em; }
+        p {
+            font-size: 1.1em;
+            color: var(--gray-text);
+            margin-bottom: 25px;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 25px 0;
+            background-color: var(--dark-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section (Menggunakan Background Image dari URL User) */
+        .hero {
+            /* MENGGUNAKAN GAMBAR HERO DARI USER */
+            background: url('https://i.imgur.com/J8W9X4k.jpeg') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+        }
+        .hero p {
+            font-size: 1.4em;
+            max-width: 700px;
+            margin: 20px auto 40px auto;
+        }
+
+        /* Call to Action Button */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--accent-gold);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .cta-button:hover {
+            background-color: #ffda62;
+            transform: translateY(-3px);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .menu-item {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .menu-item:hover {
+            transform: translateY(-8px);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .menu-item h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+        .menu-item p {
+            font-size: 0.95em;
+            color: var(--gray-text);
+        }
+
+        /* About Section */
+        .about .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            text-align: left;
+        }
+        .about img {
+            width: 40%;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .about-text {
+            width: 60%;
+        }
+
+        /* Contact Section */
+        .contact p {
+            margin-bottom: 15px;
+        }
+        .contact a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact a:hover {
+            color: #ffeb3b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 30px 0;
+            font-size: 0.9em;
+            color: var(--gray-text);
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            nav a { margin-left: 15px; }
+            .hero { height: 70vh; padding: 60px 20px; }
+            .hero p { font-size: 1.1em; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .about .container { flex-direction: column; text-align: center; }
+            .about img, .about-text { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">NOIR COFFEE</a>
+            <nav>
+                <a href="#about">Tentang Kami</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Temukan Kegelapan yang Nikmat</h1>
+                <p>NOIR COFFEE mempersembahkan biji kopi pilihan dari seluruh penjuru dunia, diracik dengan passion untuk pengalaman tak terlupakan.</p>
+                <a href="#menu" class="cta-button">Eksplorasi Menu Kami</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <img src="https://i.imgur.com/L1M5qZt.jpeg" alt="Barista membuat kopi">
+                <div class="about-text">
+                    <h2>Filosofi NOIR COFFEE</h2>
+                    <p>Kami percaya bahwa setiap cangkir kopi adalah sebuah cerita. Dengan biji kopi premium yang disangrai sempurna, kami menghadirkan nuansa rasa yang kaya dan mendalam. Lebih dari sekadar minuman, ini adalah seni, suasana, dan momen yang Anda nikmati.</p>
+                    <p>Sejak 2020, NOIR COFFEE telah berkomitmen untuk menyajikan kualitas terbaik dan menjadi tempat favorit bagi para penikmat kopi sejati.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2>Kreasi Minuman Pilihan Kami</h2>
+                <p>Nikmati ragam pilihan kopi klasik, signature drinks, hingga minuman non-kopi yang menyegarkan.</p>
+                
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://i.imgur.com/G5g2mJc.jpeg" alt="Espresso">
+                        <h4>Espresso Forte</h4>
+                        <p>Intensitas rasa pahit yang kuat dari biji kopi robusta pilihan.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://i.imgur.com/8Qj7VzX.jpeg" alt="Cappuccino">
+                        <h4>Cappuccino Klasik</h4>
+                        <p>Paduan espresso, susu steam, dan busa tebal yang sempurna.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://i.imgur.com/D0F9y8R.jpeg" alt="Latte Art">
+                        <h4>Vanilla Latte Art</h4>
+                        <p>Sentuhan manis vanila dengan seni latte yang memukau.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://i.imgur.com/A6jA9Nq.jpeg" alt="Cold Brew">
+                        <h4>Cold Brew Essence</h4>
+                        <p>Kopi yang diseduh dingin selama berjam-jam, menghasilkan rasa halus.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://i.imgur.com/H6q8FhN.jpeg" alt="Matcha Latte">
+                        <h4>Premium Matcha Latte</h4>
+                        <p>Perpaduan unik bubuk matcha kualitas tinggi dengan susu segar.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="
